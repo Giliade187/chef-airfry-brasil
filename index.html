@@ -65,15 +65,8 @@
     .hero h1{font-size:clamp(36px,4vw,52px); line-height:1.1; margin:0 0 20px; font-weight:900; letter-spacing:-0.02em}
     .hero p{font-size:clamp(17px,1.5vw,22px); color:var(--muted); line-height:1.6; font-weight:400}
     .hero .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
-    .mockup{border-radius:20px; overflow:hidden; position:relative; background:linear-gradient(135deg, #fff8dc 0%, #f4e4bc 70%); box-shadow:0 12px 40px rgba(0,0,0,0.2); transition:all 0.4s ease; display:flex; align-items:center; justify-content:center; min-height:300px}
-    .mockup:hover{transform:scale(1.02); box-shadow:0 16px 50px rgba(0,0,0,0.25)}
-    .logo-container{display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:40px}
-    .main-logo{width:200px; height:200px; object-fit:contain; border-radius:50%; background:linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); padding:20px; box-shadow:0 8px 25px rgba(255,107,53,0.4); transition:all 0.4s ease}
-    .main-logo:hover{transform:scale(1.05) rotate(5deg); box-shadow:0 12px 35px rgba(255,107,53,0.5)}
-    .mockup{min-height:250px}
-    .main-logo{width:160px; height:160px; padding:16px}
-    .logo-container{padding:30px}
-    .main-logo:hover{transform:scale(1.03) rotate(3deg)}
+    .mockup{border-radius:18px; overflow:hidden; border:1px solid rgba(15,23,42,.06); position:relative; background:none; box-shadow:0 8px 25px rgba(0,0,0,0.15)}
+    .mockup img{background:none; border-radius:18px}
     .decorative{position:absolute; opacity:0.6; z-index:0}
     .decorative.fork{left:10%; top:20%; width:60px; height:60px; background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30 20 L30 80 M20 25 L40 25 M20 35 L40 35 M20 45 L40 45 M20 55 L40 55" stroke="%23a5c854" stroke-width="3" fill="none"/></svg>') no-repeat center/contain}
     .decorative.spoon{right:15%; top:70%; width:50px; height:50px; background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="40" r="15" fill="%238db43a" opacity="0.4"/><path d="M50 55 Q 45 80, 50 90" stroke="%238db43a" stroke-width="4" fill="none"/></svg>') no-repeat center/contain}
@@ -129,7 +122,7 @@
     .seal .number{font-size:48px; line-height:1}
     .seal .text{font-size:16px; font-weight:700}
     .price{background:#c8d99a; color:#2d5016; padding:24px 20px; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,0.15); position:relative; text-align:center; max-width:350px; margin:0 auto}
-    .product-title{margin-bottom:20px}
+    .product-title{margin-bottom:24px}
     .product-title h3{margin:0; font-size:26px; font-weight:900; color:#1a3d0f; text-shadow:0 2px 4px rgba(255,255,255,0.7); line-height:1.1}
     .product-title p{margin:4px 0 0; font-size:15px; color:#2d5016; font-weight:600}
     .guarantee-seal{position:absolute; right:16px; top:16px; width:70px; height:70px; background:radial-gradient(circle at 30% 30%, #f8ffd2 0%, #d5e48f 70%); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,0.25); border:3px solid rgba(255,255,255,0.4); transform:rotate(-8deg)}
@@ -237,10 +230,7 @@
       .price .amount{font-size:28px}
       .checks{font-size:14px}
       .mockup img{max-width:280px}
-      .main-logo{width:120px; height:120px; padding:12px}
-      .logo-container{padding:20px}
-      .main-logo:hover{transform:scale(1.02) rotate(2deg)}
-      .hero .grid{gap:30px}
+      .hero .grid{gap:40px}
       header .logo{font-size:20px; gap:0.6rem}
       header .logo img{width:36px; height:36px}
       header .inner{padding:10px 0}
@@ -303,9 +293,7 @@
     }
     @media (max-width: 480px){
       .mockup{min-height:160px}
-      .main-logo{width:100px; height:100px; padding:10px}
-      .logo-container{padding:16px}
-      .main-logo:hover{transform:scale(1.01) rotate(1deg)}
+      .mockup img{max-width:240px}
       .hero .grid{gap:20px}
     }
   </style>
@@ -341,9 +329,7 @@
           <div style="margin-top:16px" class="badge">Instant access • One‑time payment • 7‑day guarantee</div>
         </div>
         <div class="mockup card">
-          <div class="logo-container">
-            <img src="https://i.postimg.cc/PxY7Tx50/Chat-GPT-Image-23-de-set-de-2025-13-31-31-removebg-preview.png" alt="Chef Airfry Logo" class="main-logo">
-          </div>
+          <img src="https://i.postimg.cc/gJTCk5V6/Chat-GPT-Image-23-de-set-de-2025-14-43-17-removebg-preview.png" alt="Chef Airfry Mascot" onerror="this.src='https://i.postimg.cc/68zWT091/hero-airfry.jpg'">
         </div>
       </div>
     </div>
