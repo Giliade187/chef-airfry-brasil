@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chef Airfry – Your Personal Airfryer Assistant</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1050287383685631');
+  fbq('track', 'PageView');
+  </script>
+    <!-- End Meta Pixel Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Updated palette based on fitness recipe design */
+      --bg: #f8f8f8;             /* light gray background */
+      --ink:#2d2d2d;             /* dark text */
+      --muted:#666666;           /* secondary text */
+      --olive:#8db43a;           /* primary green */
+      --olive-2:#a5c854;         /* lighter green */
+      --cta:#a5c854;             /* CTA green */
+      --cta-dark:#7a9c2e;        /* CTA hover */
+      --card:#ffffff;            /* cards */
+      --red:#e74c3c;             /* red for "not for" section */
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      --radius:12px; --radius-sm:8px;
+      --maxw: 1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg)}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; height:auto; display:block}
+    .container{width:min(100%, var(--maxw)); margin-inline:auto; padding:24px}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; padding:16px 32px; border-radius:12px; font-weight:700; font-size:16px; background:linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); color:#fff; box-shadow:0 4px 20px rgba(255,107,53,0.4); border:none; cursor:pointer; transition:all 0.3s ease; text-shadow:0 1px 2px rgba(0,0,0,0.2)}
+    .btn:hover{transform:translateY(-2px); box-shadow:0 8px 25px rgba(255,107,53,0.5); background:linear-gradient(135deg, #ff5722 0%, #f57c00 100%)}
+    .badge{display:inline-flex; align-items:center; gap:.5rem; font-weight:600; color:#2d3d08; background:linear-gradient(135deg, #dae7a6, #c8d99a); border-radius:999px; padding:8px 16px; font-size:14px; box-shadow:0 2px 8px rgba(141,180,58,0.2)}
+    .card{background:var(--card); border-radius:var(--radius); box-shadow:0 4px 20px rgba(0,0,0,0.08); border:1px solid rgba(0,0,0,0.05); transition:all 0.3s ease}
+    .card:hover{transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.12)}
+
+    header.site{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-bottom:1px solid rgba(0,0,0,.08); box-shadow:0 2px 20px rgba(0,0,0,0.08)}
+    header .inner{display:flex; align-items:center; justify-content:space-between; padding:16px 0}
+    header .logo{display:flex; align-items:center; gap:1rem; font-weight:800; font-size:28px; color:var(--olive); text-shadow:0 1px 2px rgba(0,0,0,0.1)}
+    header .logo img{width:56px; height:56px; border-radius:50%; object-fit:cover; box-shadow:0 4px 12px rgba(141,180,58,0.3); border:2px solid var(--olive)}
+    header nav a{margin-left:24px; font-weight:600; color:var(--ink); transition:.2s}
+    header nav a:hover{color:var(--olive); opacity:1}
+
+    /* HERO */
+    .hero{position:relative; padding:120px 0 100px; background:linear-gradient(135deg, rgba(141,180,58,0.08), rgba(165,200,84,0.08)); overflow:hidden}
+    .hero::before{content:''; position:absolute; left:-100px; top:50%; transform:translateY(-50%); width:200px; height:400px; background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20 30 Q 30 20, 40 30 Q 30 40, 20 30" fill="%23a5c854" opacity="0.3"/></svg>') no-repeat; z-index:-1}
+    .hero::after{content:''; position:absolute; right:-50px; bottom:-100px; width:150px; height:300px; background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="%238db43a" opacity="0.2"/></svg>') no-repeat; z-index:-1}
+    .hero .container{position:relative; z-index:1}
+    .hero .grid{display:grid; grid-template-columns: 1fr 1fr; gap:60px; align-items:center}
+    .hero h1{font-size:clamp(36px,4vw,52px); line-height:1.1; margin:0 0 20px; font-weight:900; letter-spacing:-0.02em}
+    .hero p{font-size:clamp(17px,1.5vw,22px); color:var(--muted); line-height:1.6; font-weight:400}
+    .hero .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+    .mockup{border-radius:20px; overflow:hidden; position:relative; background:linear-gradient(135deg, #fff8dc 0%, #f4e4bc 70%); box-shadow:0 12px 40px rgba(0,0,0,0.2); transition:all 0.4s ease; display:flex; align-items:center; justify-content:center; min-height:300px}
+    .mockup:hover{transform:scale(1.02); box-shadow:0 16px 50px rgba(0,0,0,0.25)}
+    .logo-container{display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:40px}
+    .main-logo{width:200px; height:200px; object-fit:contain; border-radius:50%; background:linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); padding:20px; box-shadow:0 8px 25px rgba(255,107,53,0.4); transition:all 0.4s ease}
+    .main-logo:hover{transform:scale(1.05) rotate(5deg); box-shadow:0 12px 35px rgba(255,107,53,0.5)}
+    .mockup{min-height:250px}
+    .main-logo{width:160px; height:160px; padding:16px}
+    .logo-container{padding:30px}
+    .main-logo:hover{transform:scale(1.03) rotate(3deg)}
+    .decorative{position:absolute; opacity:0.6; z-index:0}
+    .decorative.fork{left:10%; top:20%; width:60px; height:60px; background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30 20 L30 80 M20 25 L40 25 M20 35 L40 35 M20 45 L40 45 M20 55 L40 55" stroke="%23a5c854" stroke-width="3" fill="none"/></svg>') no-repeat center/contain}
+    .decorative.spoon{right:15%; top:70%; width:50px; height:50px; background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="40" r="15" fill="%238db43a" opacity="0.4"/><path d="M50 55 Q 45 80, 50 90" stroke="%238db43a" stroke-width="4" fill="none"/></svg>') no-repeat center/contain}
+
+    /* WHO */
+    section{padding:100px 0}
+    .title{font-size:clamp(32px,3.5vw,42px); margin:0 0 32px; color:var(--ink); font-weight:800; text-align:center; letter-spacing:-0.02em; line-height:1.2}
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:stretch}
+    
+    /* TESTIMONIALS WHATSAPP STYLE */
+    .testimonials{padding:100px 0; background:#f8f9fa}
+    .testimonials .title{text-align:center; margin-bottom:48px}
+    .whatsapp-chat{max-width:800px; margin:0 auto; display:grid; gap:24px}
+    .chat-message{background:#fff; border-radius:18px; padding:24px; box-shadow:0 4px 20px rgba(0,0,0,0.1); position:relative; animation:slideIn 0.6s ease-out; border:1px solid rgba(0,0,0,0.05); transition:all 0.3s ease}
+    .chat-message:hover{transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.15)}
+    .chat-message::before{content:''; position:absolute; top:20px; left:-8px; width:0; height:0; border-top:8px solid transparent; border-bottom:8px solid transparent; border-right:8px solid #fff}
+    .chat-header{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+    .chat-avatar{width:40px; height:40px; border-radius:50%; object-fit:cover}
+    .chat-name{font-weight:700; color:var(--ink); font-size:16px}
+    .chat-time{font-size:12px; color:var(--muted); margin-left:auto}
+    .chat-text{color:var(--ink); line-height:1.5; margin-bottom:8px}
+    .chat-rating{display:flex; gap:2px; margin-bottom:8px}
+    .star{color:#ffc107; font-size:16px}
+    .chat-status{display:flex; align-items:center; gap:4px; font-size:12px; color:var(--muted)}
+    .chat-status::after{content:'✓✓'; color:#25d366; margin-left:4px}
+    @keyframes slideIn{from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:translateY(0)}}
+    .panel{min-height:400px; padding:32px; border-radius:var(--radius); display:flex; flex-direction:column; justify-content:flex-start}
+    .panel.green{background:linear-gradient(135deg, var(--olive), var(--olive-2)); color:white; position:relative}
+    .panel.green h3{color:white; margin:0 0 24px; font-size:20px; font-weight:700}
+    .panel.red{background:linear-gradient(135deg, var(--red), #c0392b); color:white; position:relative}
+    .panel.red h3{color:white; margin:0 0 24px; font-size:20px; font-weight:700}
+    .list{display:grid; gap:16px; flex-grow:1}
+    .item{display:flex; gap:12px; align-items:flex-start; font-size:16px; line-height:1.5}
+    .item::before{content:attr(data-icon); font-weight:700; margin-right:4px}
+    .panel.green .item::before{content:'✅'}
+    .panel.red .item::before{content:'❌'}
+
+    /* BENEFITS */
+    .benefits{padding:100px 0; text-align:center}
+    .three{display:grid; grid-template-columns: repeat(3, 1fr); gap:40px; margin-top:48px}
+    .three .card{padding:32px; text-align:center; position:relative; overflow:hidden}
+    .three .card::before{content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--olive), var(--olive-2))}
+    .three .card h3{margin:0 0 16px; font-size:20px; font-weight:700; color:var(--ink)}
+    .three .card p{margin:0; color:var(--muted); line-height:1.6}
+
+    /* GUARANTEE + PRICE block (strip with olive background, floating price card at right) */
+    .strip{position:relative; padding:100px 0; background:linear-gradient(135deg, var(--olive), var(--olive-2)); color:white; overflow:hidden}
+    .strip::before{content:''; position:absolute; left:-200px; top:-100px; width:400px; height:400px; background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="rgba(255,255,255,0.1)"/></svg>') no-repeat; z-index:0}
+    .strip .container{position:relative; z-index:1}
+    .strip .wrap{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center}
+    .guarantee{text-align:center}
+    .seal{width:160px; height:160px; border-radius:50%; background:radial-gradient(circle at 30% 30%, #f8ffd2, #d5e48f); display:grid; place-items:center; font-weight:900; color:#3b4a0e; box-shadow:0 8px 32px rgba(0,0,0,0.2); margin:0 auto 24px; border:4px solid rgba(255,255,255,0.3)}
+    .seal .number{font-size:48px; line-height:1}
+    .seal .text{font-size:16px; font-weight:700}
+    .price{background:#c8d99a; color:#2d5016; padding:24px 20px; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,0.15); position:relative; text-align:center; max-width:350px; margin:0 auto}
+    .product-title{margin-bottom:20px}
+    .product-title h3{margin:0; font-size:26px; font-weight:900; color:#1a3d0f; text-shadow:0 2px 4px rgba(255,255,255,0.7); line-height:1.1}
+    .product-title p{margin:4px 0 0; font-size:15px; color:#2d5016; font-weight:600}
+    .guarantee-seal{position:absolute; right:16px; top:16px; width:70px; height:70px; background:radial-gradient(circle at 30% 30%, #f8ffd2 0%, #d5e48f 70%); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,0.25); border:3px solid rgba(255,255,255,0.4); transform:rotate(-8deg)}
+    .seal-number{font-size:28px; font-weight:900; color:#3b4a0e; line-height:1; text-shadow:0 1px 2px rgba(255,255,255,0.5)}
+    .seal-text{font-size:11px; font-weight:800; color:#3b4a0e; letter-spacing:0.5px}
+    .offer-section{margin-top:28px}
+    .offer-label{font-size:13px; color:#2d5016; margin-bottom:14px; font-weight:600}
+    .features-list-ref{text-align:left; margin:18px 0}
+    .feature-item-ref{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+    .check-blue{font-size:14px; color:#0066cc; font-weight:700}
+    .feature-text-ref{color:#1a3d0f; font-size:14px; font-weight:600; text-shadow:0 1px 2px rgba(255,255,255,0.5)}
+    .pricing-section{margin:20px 0; text-align:center}
+    .original-price-ref{font-size:15px; color:#666; text-decoration:line-through; margin-bottom:4px}
+    .installments{font-size:13px; color:#2d5016; margin-bottom:6px}
+    .final-price-ref{font-size:84px; font-weight:900; color:#ff6b35; margin-bottom:14px; display:flex; align-items:baseline; justify-content:center; gap:5px; text-shadow:0 4px 8px rgba(255,107,53,0.4)}
+    .currency{font-size:24px; font-weight:800; text-transform:uppercase; letter-spacing:1px}
+    .amount{font-size:84px; font-weight:900}
+    .payment-note{font-size:12px; color:#1a3d0f; margin-bottom:20px; font-weight:600}
+    .cta-button{background:linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); color:white; border:none; padding:16px 24px; border-radius:10px; font-size:16px; font-weight:800; cursor:pointer; width:100%; transition:all 0.3s ease; box-shadow:0 4px 16px rgba(255,107,53,0.4); text-shadow:0 1px 2px rgba(0,0,0,0.2)}
+    .cta-button:hover{background:linear-gradient(135deg, #ff5722 0%, #f57c00 100%); transform:translateY(-1px); box-shadow:0 6px 20px rgba(255,107,53,0.5)}
+    .security-row{display:flex; justify-content:space-between; gap:8px; margin:20px 0; text-align:center; padding:12px; background:rgba(255,255,255,0.3); border-radius:6px}
+    .security-badge{flex:1; font-size:11px; color:#1a3d0f; display:flex; flex-direction:column; align-items:center; gap:4px; font-weight:600}
+    .security-emoji{font-size:16px; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.2))}
+    .payment-methods-ref{display:flex; gap:6px; justify-content:center; margin-top:14px; flex-wrap:wrap}
+    .payment-logo-ref{padding:4px 8px; border-radius:3px; font-size:9px; font-weight:700; color:white; text-align:center; min-width:40px}
+    .visa{background:#1a1f71}
+    .mastercard{background:#eb001b}
+    .amex{background:#006fcf}
+    .discover{background:#ff6000}
+    .paypal{background:#003b88}
+
+    /* FAQ */
+    .faq{padding:100px 0; max-width:1000px; margin:0 auto}
+    .faq .title{text-align:center; margin-bottom:40px}
+    details{background:#fff; border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); margin-bottom:16px; border-left:4px solid var(--olive)}
+    details[open]{background:#f9f9f9}
+    summary{list-style:none; cursor:pointer; font-weight:700; font-size:18px; color:var(--ink); display:flex; justify-content:space-between; align-items:center; padding-right:24px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:'▶'; font-size:14px; transition:transform 0.3s; color:var(--olive)}
+    details[open] summary::after{transform:rotate(90deg)}
+    .faq p{margin:16px 0 0 0; color:var(--muted); line-height:1.6}
+
+    /* footer */
+    footer{padding:60px 0 80px; color:var(--muted)}
+    .badges{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .pay{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .pay span{background:#fff; border:1px solid rgba(15,23,42,.08); border-radius:8px; padding:6px 10px; font-weight:800}
+
+    @media (max-width: 980px){
+      .hero .grid, .strip .wrap, .two, .three{grid-template-columns:1fr}
+      header nav{display:none}
+      header .logo{font-size:24px}
+      header .logo img{width:44px; height:44px}
+      .hero{padding:80px 0 60px}
+      section{padding:80px 0}
+      .testimonials{padding:80px 0}
+      .benefits{padding:80px 0}
+      .strip{padding:80px 0}
+      .faq{padding:80px 0}
+      footer{padding:40px 0 60px}
+      .container{padding:20px}
+      .btn{padding:12px 20px; font-size:14px}
+      .hero h1{font-size:clamp(24px,6vw,36px)}
+      .title{font-size:clamp(20px,4vw,28px)}
+      .decorative{display:none}
+      .floating-particles{display:none}
+      .mockup::before,.mockup::after{display:none}
+      .seal{width:120px; height:120px}
+      .seal .number{font-size:36px}
+      .price .amount{font-size:36px}
+      .price{max-width:380px; padding:28px 22px}
+      .product-title{margin-bottom:22px}
+      .product-title h3{font-size:24px}
+      .product-title p{font-size:14px}
+      .final-price-ref{font-size:76px; gap:4px}
+      .currency{font-size:22px}
+      .amount{font-size:76px}
+      .guarantee-seal{right:18px; top:18px; width:68px; height:68px; transform:rotate(-9deg)}
+      .seal-number{font-size:26px}
+      .seal-text{font-size:10px}
+      .features-list-ref{gap:6px; margin:16px 0}
+      .feature-item-ref{margin-bottom:8px; gap:8px}
+      .check-blue{font-size:13px}
+      .feature-text-ref{font-size:13px; font-weight:700}
+      .security-row{gap:6px; padding:10px; margin:18px 0}
+      .security-badge{font-size:10px}
+      .security-emoji{font-size:15px}
+      .payment-methods-ref{gap:4px; margin-top:12px}
+      .payment-logo-ref{font-size:8px; padding:3px 6px; min-width:38px}
+      .cta-button{font-size:17px; padding:15px}
+    }
+    @media (max-width: 640px){
+      .hero{padding:60px 0 40px}
+      section{padding:60px 0}
+      .testimonials{padding:60px 0}
+      .benefits{padding:60px 0}
+      .strip{padding:60px 0}
+      .faq{padding:60px 0}
+      footer{padding:40px 0 50px}
+      .hero .grid{gap:40px}
+      .panel{min-height:280px; padding:20px}
+      .strip .wrap{gap:30px}
+      .guarantee h3{font-size:20px}
+      .price h3{font-size:18px}
+      .price .amount{font-size:28px}
+      .checks{font-size:14px}
+      .mockup img{max-width:280px}
+      .main-logo{width:120px; height:120px; padding:12px}
+      .logo-container{padding:20px}
+      .main-logo:hover{transform:scale(1.02) rotate(2deg)}
+      .hero .grid{gap:30px}
+      header .logo{font-size:20px; gap:0.6rem}
+      header .logo img{width:36px; height:36px}
+      header .inner{padding:10px 0}
+      .container{padding:16px}
+      .chat-message{padding:16px}
+      .chat-avatar{width:32px; height:32px}
+      .chat-name{font-size:14px}
+      .chat-text{font-size:14px; line-height:1.4}
+      .whatsapp-chat{gap:16px}
+      .title{margin-bottom:20px}
+      .price{padding:18px; max-width:300px; border-radius:12px}
+      .product-title{margin-bottom:14px}
+      .product-title h3{font-size:20px; font-weight:900; line-height:1.2}
+      .product-title p{font-size:13px; font-weight:600}
+      .guarantee-seal{right:10px; top:10px; width:50px; height:50px; transform:rotate(-6deg)}
+      .seal-number{font-size:16px}
+      .seal-text{font-size:7px}
+      .offer-label{font-size:12px; margin-bottom:10px; font-weight:600}
+      .features-list-ref{margin:14px 0}
+      .feature-item-ref{margin-bottom:6px; gap:6px}
+      .check-blue{font-size:11px}
+      .feature-text-ref{font-size:11px; font-weight:600}
+      .pricing-section{margin:14px 0}
+      .original-price-ref{font-size:13px}
+      .installments{font-size:11px; font-weight:600}
+      .final-price-ref{font-size:62px; gap:4px; margin-bottom:14px}
+      .currency{font-size:20px}
+      .amount{font-size:62px}
+      .payment-note{font-size:10px; margin-bottom:16px; font-weight:600}
+      .cta-button{font-size:15px; padding:12px; font-weight:800; border-radius:8px}
+      .security-row{margin:16px 0; padding:10px; gap:4px}
+      .security-badge{font-size:9px; font-weight:600}
+      .security-emoji{font-size:13px}
+      .payment-methods-ref{gap:3px; margin-top:12px}
+      .payment-logo-ref{font-size:7px; padding:2px 4px; min-width:32px}
+    }
+    @media (max-width: 480px){
+      .price{max-width:280px; padding:16px}
+      .product-title{margin-bottom:12px}
+      .product-title h3{font-size:18px; line-height:1.3}
+      .product-title p{font-size:12px}
+      .guarantee-seal{right:8px; top:8px; width:45px; height:45px}
+      .seal-number{font-size:14px}
+      .seal-text{font-size:6px}
+      .offer-label{font-size:11px; margin-bottom:8px}
+      .features-list-ref{margin:12px 0}
+      .feature-item-ref{gap:4px}
+      .check-blue{font-size:10px}
+      .feature-text-ref{font-size:10px}
+      .final-price-ref{font-size:54px; gap:3px}
+      .currency{font-size:18px}
+      .amount{font-size:54px}
+      .payment-note{font-size:9px; margin-bottom:14px}
+      .cta-button{font-size:14px; padding:10px}
+      .security-row{margin:14px 0; padding:8px; gap:2px}
+      .security-badge{font-size:8px}
+      .security-emoji{font-size:12px}
+      .payment-methods-ref{gap:2px; margin-top:10px}
+      .payment-logo-ref{font-size:6px; padding:1px 3px; min-width:28px}
+    }
+    @media (max-width: 480px){
+      .mockup{min-height:160px}
+      .main-logo{width:100px; height:100px; padding:10px}
+      .logo-container{padding:16px}
+      .main-logo:hover{transform:scale(1.01) rotate(1deg)}
+      .hero .grid{gap:20px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site">
+    <div class="container inner">
+      <div class="logo"><img src="https://i.postimg.cc/028419RH/Chat-GPT-Image-23-de-set-de-2025-13-31-31.png" alt="Chef Airfry Logo"><strong>Chef Airfry</strong></div>
+      <nav>
+        <a href="#for">Who it's for</a>
+        <a href="#benefits">How it works</a>
+        <a href="#price">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://pay.hotmart.com/A101142467C?bid=1758651931063" class="btn" onclick="fbq('track', 'InitiateCheckout')">Get access</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO (like reference: left copy, right product image) -->
+  <section class="hero">
+    <div class="decorative fork"></div>
+    <div class="decorative spoon"></div>
+    <div class="container">
+      <div class="grid">
+        <div>
+          <span class="badge">🍗 Your Personal Airfryer Assistant</span>
+          <h1>Chef Airfry – Cook faster with what you already have</h1>
+          <p>No ingredients? No problem! Tell Chef Airfry what you have at home and get quick, tasty, stress‑free recipes – step by step, with ideal time & temperature, smart substitutions and an automatic shopping list.</p>
+          <div class="actions">
+            <a href="https://pay.hotmart.com/A101142467C?bid=1758651931063" class="btn" onclick="fbq('track', 'InitiateCheckout')">Get Chef Airfry now</a>
+          </div>
+          <div style="margin-top:16px" class="badge">Instant access • One‑time payment • 7‑day guarantee</div>
+        </div>
+        <div class="mockup card">
+          <div class="logo-container">
+            <img src="https://i.postimg.cc/PxY7Tx50/Chat-GPT-Image-23-de-set-de-2025-13-31-31-removebg-preview.png" alt="Chef Airfry Logo" class="main-logo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR / NOT FOR (two colored boxes like reference) -->
+  <section id="for">
+    <div class="container">
+      <h2 class="title">Who is Chef Airfry for?</h2>
+      <div class="two">
+        <div class="panel green">
+          <h3>It's for you if you…</h3>
+          <div class="list">
+            <div class="item">Want to cook fast, even with no experience.</div>
+            <div class="item">Need to turn random ingredients into delicious meals.</div>
+            <div class="item">Look for practical, healthy and tasty recipes.</div>
+            <div class="item">Want to save time and cook without stress.</div>
+          </div>
+        </div>
+        <div class="panel red">
+          <h3>It's not for you if…</h3>
+          <div class="list">
+            <div class="item">You want complex recipes with many steps.</div>
+            <div class="item">You don't want to cook at all.</div>
+            <div class="item">You're not interested in step‑by‑step learning.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS (equivalent to "O que é" + bullets) -->
+  <section class="benefits">
+    <div class="container">
+      <h2 class="title">How it works</h2>
+      <p style="font-size:20px; margin-bottom:32px;">Personalized Airfryer recipes made for your ingredients.</p>
+      <div class="three">
+        <div class="card"><h3>1) Personalized recipes</h3><p>Tell us the ingredients you have and receive a complete step‑by‑step.</p></div>
+        <div class="card"><h3>2) Ideal time & temperature</h3><p>We calculate the perfect settings for your Airfryer.</p></div>
+        <div class="card"><h3>3) Smart extras</h3><p>Automatic shopping list and clever substitutions for missing items.</p></div>
+      </div>
+      <div style="margin-top:32px"><a href="https://pay.hotmart.com/A101142467C?bid=1758651931063" class="btn" onclick="fbq('track', 'InitiateCheckout')">Cook smarter today</a></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS WHATSAPP STYLE -->
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="title">What users are saying</h2>
+      <div class="whatsapp-chat">
+        
+        <div class="chat-message" style="animation-delay:0.2s">
+          <div class="chat-header">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Maria" class="chat-avatar">
+            <div class="chat-name">Maria Santos</div>
+            <div class="chat-time">14:23</div>
+          </div>
+          <div class="chat-text">Guys, you won't believe this! 🤯 I used Chef Airfry today and made an incredible chicken with just potato and onion I had at home. It was PERFECT! I've never cooked so fast and tasty like this!</div>
+          <div class="chat-rating">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+          </div>
+          <div class="chat-status">Sent 2 hours ago</div>
+        </div>
+
+        <div class="chat-message" style="animation-delay:0.4s">
+          <div class="chat-header">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="João" class="chat-avatar">
+            <div class="chat-name">João Silva</div>
+            <div class="chat-time">15:41</div>
+          </div>
+          <div class="chat-text">Dude, this Chef Airfry is AMAZING! 👨‍🍳 I turned leftovers from the fridge into a gourmet meal in 15 minutes. My wife couldn't believe that I was the one who made it! 😂</div>
+          <div class="chat-rating">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+          </div>
+          <div class="chat-status">Sent 1 hour ago</div>
+        </div>
+
+        <div class="chat-message" style="animation-delay:0.6s">
+          <div class="chat-header">
+            <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="Ana" class="chat-avatar">
+            <div class="chat-name">Ana Oliveira</div>
+            <div class="chat-time">16:15</div>
+          </div>
+          <div class="chat-text">Guys, I never knew how to cook properly and I managed to make an INCREDIBLE dish today! 🙌 Chef Airfry gave me the perfect step-by-step, even the time and temperature. Worth every penny!</div>
+          <div class="chat-rating">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+          </div>
+          <div class="chat-status">Sent 45 min ago</div>
+        </div>
+
+        <div class="chat-message" style="animation-delay:0.8s">
+          <div class="chat-header">
+            <img src="https://randomuser.me/api/portraits/men/28.jpg" alt="Carlos" class="chat-avatar">
+            <div class="chat-name">Carlos Mendoza</div>
+            <div class="chat-time">17:02</div>
+          </div>
+          <div class="chat-text">Just made fish with vegetables that turned out DE-LI-CIOUS! 🐟🥕 And the best part: I only used what I had at home. This Chef Airfry is truly magical! I recommend it 100%</div>
+          <div class="chat-rating">
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+            <span class="star">⭐</span>
+          </div>
+          <div class="chat-status">Sent 20 min ago</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GUARANTEE + PRICE (strip like reference with seal and right card) -->
+  <section id="price" class="strip">
+    <div class="container wrap">
+      <div class="guarantee">
+        <div class="seal">
+          <div class="number">7</div>
+          <div class="text">DAYS</div>
+        </div>
+        <h3 style="margin:24px 0 16px; font-size:28px;">Satisfaction Guarantee – 7 Days</h3>
+        <p style="font-size:18px; line-height:1.6;">Your Chef Airfry purchase is 100% secure! If for any reason you are not satisfied with the content, you have up to 7 days to request a full refund of the amount paid.</p>
+      </div>
+      <div class="price">
+        <div class="product-title">
+          <h3>Chef Airfry</h3>
+          <p>Your Smart Recipe Assistant</p>
+        </div>
+
+        <div class="guarantee-seal">
+          <div class="seal-number">7</div>
+          <div class="seal-text">DAYS</div>
+        </div>
+
+        <div class="pricing-section">
+          <div class="original-price-ref">from $29.00</div>
+          <div class="installments">for only 2x:</div>
+          <div class="final-price-ref">
+            <span class="currency">USD</span><span class="amount">9</span>
+          </div>
+          <div class="payment-note">One-time payment</div>
+        </div>
+
+        <div class="offer-section">
+          <div class="offer-label">You will also receive</div>
+
+          <div class="features-list-ref">
+            <div class="feature-item-ref">
+              <span class="check-blue">✓</span>
+              <span class="feature-text-ref">AI Recipe Generator</span>
+            </div>
+            <div class="feature-item-ref">
+              <span class="check-blue">✓</span>
+              <span class="feature-text-ref">100+ Pre-made Recipes</span>
+            </div>
+            <div class="feature-item-ref">
+              <span class="check-blue">✓</span>
+              <span class="feature-text-ref">Smart Shopping Lists</span>
+            </div>
+            <div class="feature-item-ref">
+              <span class="check-blue">✓</span>
+              <span class="feature-text-ref">Ingredient Substitutions</span>
+            </div>
+            <div class="feature-item-ref">
+              <span class="check-blue">✓</span>
+              <span class="feature-text-ref">Perfect Timing & Temperature</span>
+            </div>
+            <div class="feature-item-ref">
+              <span class="check-blue">✓</span>
+              <span class="feature-text-ref">Lifetime Access</span>
+            </div>
+          </div>
+
+          <a href="https://pay.hotmart.com/A101142467C?bid=1758651931063" class="cta-button" onclick="fbq('track', 'InitiateCheckout')">I want my Chef Airfry now</a>
+
+          <div class="security-row">
+            <div class="security-badge">
+              <span class="security-emoji">🔒</span>
+              <span>Secure Purchase</span>
+            </div>
+            <div class="security-badge">
+              <span class="security-emoji">✅</span>
+              <span>Satisfaction Guaranteed</span>
+            </div>
+            <div class="security-badge">
+              <span class="security-emoji">🔐</span>
+              <span>Privacy Protected</span>
+            </div>
+          </div>
+
+          <div class="payment-methods-ref">
+            <div class="payment-logo-ref visa">VISA</div>
+            <div class="payment-logo-ref mastercard">MASTERCARD</div>
+            <div class="payment-logo-ref amex">AMEX</div>
+            <div class="payment-logo-ref discover">DISCOVER</div>
+            <div class="payment-logo-ref paypal">PayPal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <h2 class="title">FAQ – Frequently Asked Questions</h2>
+    <p style="text-align:center; font-size:18px; margin-bottom:40px;">Find here quick answers to the most common questions about Chef Airfry.</p>
+    <details>
+      <summary>How do I receive Chef Airfry after purchase?</summary>
+      <p>You'll get instant access via email right after the payment is confirmed.</p>
+    </details>
+    <details>
+      <summary>Can I use it on mobile and desktop?</summary>
+      <p>Yes, it works on any device with an internet connection.</p>
+    </details>
+    <details>
+      <summary>Is there a refund guarantee?</summary>
+      <p>Yes. You have 7 days to request a full refund. 100% secure.</p>
+    </details>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div style="text-align:center; padding:40px 0; border-top:1px solid rgba(0,0,0,0.1);">
+        <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; align-items:center; margin-bottom:20px;">
+          <span style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:8px 16px; font-weight:700; font-size:12px;">🔒 Secure Purchase</span>
+          <span style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:8px 16px; font-weight:700; font-size:12px;">✅ Satisfaction Guaranteed</span>
+          <span style="background:#fff; border:1px solid #ddd; border-radius:8px; padding:8px 16px; font-weight:700; font-size:12px;">🔐 Privacy Protected</span>
+        </div>
+        <p style="margin:0; font-size:14px;">© <span id="y"></span> Chef Airfry. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{const id=a.getAttribute('href'); if(id.length>1){const el=document.querySelector(id); if(el){e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'})}}})
+    })
+  </script>
+
+  <!-- Meta Pixel Noscript (moved to body) -->
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1050287383685631&ev=PageView&noscript=1"
+  /></noscript>
+</body>
+</html>
